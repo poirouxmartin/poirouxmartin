@@ -1,0 +1,5 @@
+# scripts/banner.py --check compares bytes; keep generated assets LF on every OS.
+*.svg text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+.gitattributes text eol=lf
