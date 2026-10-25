@@ -35,15 +35,16 @@ actually paid off.
 | **[game-solver](https://github.com/poirouxmartin/game-solver)** | Exact Connect 4 solver: memoised negamax compiled to WASM, spread over a Web Worker pool | [![Repo](https://img.shields.io/badge/GitHub-0c0a09?style=flat-square&logo=github&logoColor=c8a96a)](https://github.com/poirouxmartin/game-solver) |
 | **[barricade_ai](https://github.com/poirouxmartin/barricade_ai)** | Barricade engine: alpha-beta compiled with numba, about 2.5M nodes/s, plus MCTS | [![Repo](https://img.shields.io/badge/GitHub-0c0a09?style=flat-square&logo=github&logoColor=c8a96a)](https://github.com/poirouxmartin/barricade_ai) |
 | **[barricade_board](https://github.com/poirouxmartin/barricade_board)** | Malefiz in C++20/SDL2: four players, dice, and an MCTS opponent guided by a self-play network | [![Repo](https://img.shields.io/badge/GitHub-0c0a09?style=flat-square&logo=github&logoColor=c8a96a)](https://github.com/poirouxmartin/barricade_board) |
-| **[sure-weather](https://github.com/poirouxmartin/sure-weather)** | Weather fusion across providers, weighted by error learned against observed weather; PWA and Android widget | [![Repo](https://img.shields.io/badge/GitHub-0c0a09?style=flat-square&logo=github&logoColor=c8a96a)](https://github.com/poirouxmartin/sure-weather) |
+| **[certo](https://github.com/poirouxmartin/certo)** | Weather fusion across providers, weighted by error learned against observed weather; PWA and Android widget | [![Repo](https://img.shields.io/badge/GitHub-0c0a09?style=flat-square&logo=github&logoColor=c8a96a)](https://github.com/poirouxmartin/certo) |
+| **[DiskScope](https://github.com/poirouxmartin/DiskScope)** | Read-only Windows disk, memory, CPU and GPU analyser in native WPF on .NET 10: treemap, process tree, per-engine GPU usage | [![Repo](https://img.shields.io/badge/GitHub-0c0a09?style=flat-square&logo=github&logoColor=c8a96a)](https://github.com/poirouxmartin/DiskScope) |
 
 A note on language: Lucena and BlitzVolley are bilingual and open in your browser's language.
 ConformeRGPD is French-only by design, since it sells GDPR compliance to French freelancers and
 small businesses, so there is no one else to translate it for.
 
 The three products are private repos. I am happy to walk through any of them live; I would rather
-do that than link you to something you cannot open. Every project, public or not, has a page on
-[martinpoiroux.com](https://martinpoiroux.com/projets//).
+do that than link you to something you cannot open. Most projects, public or not, have a page on
+[martinpoiroux.com](https://martinpoiroux.com/projets/).
 
 <p align="center"><img src="assets/divider.svg" width="60%" alt=""></p>
 
@@ -54,19 +55,22 @@ do that than link you to something you cannot open. Every project, public or not
 </a>
 
 **[opti_chess](https://github.com/poirouxmartin/opti_chess)** is the oldest thread here and the
-one I would want to be judged on. Its engine, *GrogrosZero*, is a hybrid search: UCT-style node
-selection layered over alpha-beta with an integrated quiescence search, WDL statistical
-evaluation, and hand-written evaluation terms. The search is bounded and allocation-free.
+one I would want to be judged on. Its engine, *GrogrosZero*, is my own Monte Carlo tree search:
+UCT-style node selection, a quiescence search at the leaves, WDL statistical evaluation and
+hand-written evaluation terms. Alpha-beta is secondary: it bounds the leaf quiescence, and a
+separate classical alpha-beta search is available as an option. The search is bounded and
+allocation-free.
 `Node` and `Board` objects come from pools sized at startup from available physical memory, so
 when a pool fills, the engine refines the tree it already has instead of growing it. Nothing in
 it is borrowed: not the search, not the evaluation, not the interface (raylib only draws;
 every widget is written by hand), not the piece sprites, which I drew.
 
-It is a research engine, not a competitive one. It is not UCI, and the README says so plainly.
-It plays on Lichess as **[Grogros_Zero](https://lichess.org/@/Grogros_Zero)**, where you can
-watch it lose in public.
+It is a research engine, not a competitive one. It speaks only a minimal subset of UCI, and the
+README says so plainly. It has played more than 1 000 games on Lichess as
+**[Grogros_Zero](https://lichess.org/@/Grogros_Zero)**, where you can watch it lose in public,
+though the bot is not run continuously.
 
-A second engine of mine ranked 54th of 624 by rating in the official results of Sebastian
+A second engine of mine, [Chess-Challenge](https://github.com/poirouxmartin/Chess-Challenge), ranked 54th of 624 by rating in the official results of Sebastian
 Lague's Tiny Chess Bot Challenge (2023), listed as *Grogros (by: Grobert)*, under a 1 024-token
 limit on the entire bot.
 
@@ -88,7 +92,7 @@ list, git view and reusable workflows, plus a daily report on where the tokens a
 is the one I use every day.
 
 **[local-factory](https://github.com/poirouxmartin/local-factory-harness)** *(public snapshot of a private working repo)* is a Python harness that drives quantised open-weight models on a
-12 GB consumer GPU through a `spec → diff → regression → review` pipeline. It has a model
+12 GB consumer GPU, with cloud routes when a job needs more, through a `spec → diff → regression → review` pipeline. It has a model
 escalation ladder, cross-session working memory, completion conditions verified against the
 filesystem rather than against the model's own word, and git guardrails my agents cannot bypass:
 no commits on `main`, no push with a red suite.
