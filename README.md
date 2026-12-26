@@ -46,6 +46,10 @@ The three products are private repos. I am happy to walk through any of them liv
 do that than link you to something you cannot open. Most projects, public or not, have a page on
 [martinpoiroux.com](https://martinpoiroux.com/projets/).
 
+In progress, with my brother: **[Relichold](https://martinpoiroux.com/en/projects/relichold/)**, a role-playing and
+kingdom-building game in the browser for one to four players (TypeScript, React, Three.js, WebRTC).
+It is a prototype with no public version yet, so the link goes to its write-up.
+
 <p align="center"><img src="assets/divider.svg" width="60%" alt=""></p>
 
 ## Chess
